@@ -10,7 +10,7 @@ const jwt = require('jsonwebtoken');
 const admin = require("firebase-admin");
 
 const serviceAccount = require("./smart-deeals-firebase-admin-key.json");
-const { UserInfo } = require('firebase-admin/auth');
+
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
@@ -33,7 +33,7 @@ const verifyFirebaseToken = async (req, res, next) => {
   }
 
   const token = req.headers.authorization.split(' ')[1];
-  console.log(token);
+  // console.log(token);
 
   if(!token){
     return res.send(401).send({message: 'Unauthorized Access'});
@@ -43,7 +43,7 @@ const verifyFirebaseToken = async (req, res, next) => {
   try{
     const userInfo = await admin.auth().verifyIdToken(token);
     req.token_email = userInfo.email;
-    console.log('After token verification', userInfo);
+    // console.log('After token verification', userInfo);
     next();
   }
   catch{
@@ -61,7 +61,7 @@ const verifyJWTToken = (req, res, next) => {
   }
 
   const token = authorization.split(' ')[1];
-  console.log(token);
+  // console.log(token);
 
   if(!token){
     return res.status(401).send({message: 'Unauthorized Access no token'});
@@ -159,7 +159,7 @@ async function run () {
     }) 
 
     app.post('/products', verifyFirebaseToken, async (req, res) => {
-      console.log('Headers in the post', req.headers);
+      // console.log('Headers in the post', req.headers);
       const newProduct = req.body;
       const result = await productsCollection.insertOne(newProduct);
       res.send(result);
@@ -252,8 +252,8 @@ async function run () {
     })
 
 
-    await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. You successfully connected to MongoDB!");
+    // await client.db("admin").command({ ping: 1 });
+    // console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } 
   finally{
 
